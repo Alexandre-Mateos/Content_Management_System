@@ -1,0 +1,11 @@
+#compose.yaml
+services:
+  back:
+    build:
+      context: ./back
+      dockerfile: ./Dockerfile
+
+  web:
+    build:
+      context: ./web
+      dockerfile: ./Dockerfile

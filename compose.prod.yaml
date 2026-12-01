@@ -1,0 +1,37 @@
+#compose.prod.yaml
+services:
+  back:
+    build:
+      target: php-prod
+    restart: always
+    env_file:
+      - .env
+    networks:
+      - default
+      - db_network
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: ./Dockerfile
+      target: nginx
+      additional_contexts:
+        php-prod: "service:back"
+        admin: ./admin
+    networks:
+      - default
+      - web
+
+  web:
+    build:
+      target: node-prod
+    restart: always
+    networks:
+      - default
+      - web
+
+networks:
+  web:
+    external: true
+  db_network:
+    external: true
