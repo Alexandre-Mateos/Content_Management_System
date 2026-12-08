@@ -78,7 +78,7 @@ FROM php-base AS php-dev
 RUN mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
 RUN curl -sS https://get.symfony.com/cli/installer | bash && \
-    mv /root/.symfony*/bin/symfony /usr/local/bin/symfony
+    mv /root/.config/symfony-cli/bin/symfony /usr/local/bin/symfony
 
 ARG USER_ID=1001
 ARG GROUP_ID=1001
@@ -89,3 +89,8 @@ RUN chmod +x /user_entry_point.sh && /user_entry_point.sh ${USER_ID} ${GROUP_ID}
 USER ${USER_ID}:${GROUP_ID}
 
 CMD ["php-fpm", "-F"]
+
+FROM nginx:alpine AS nginx
+
+COPY --from=php-prod /var/www/html/public /var/www/html/public
+COPY ./nginx.conf /etc/nginx/conf.d/default.conf
