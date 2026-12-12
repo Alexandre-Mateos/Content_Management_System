@@ -1,0 +1,23 @@
+# Générés dans l'image : ne pas écraser avec la version du poste
+vendor/
+var/
+node_modules/
+public/build/
+public/bundles/
+
+# Médias uploadés en local : jamais dans l'image
+public/uploads/
+
+# Secrets et config locale
+.env.local
+.env.*.local
+.env.local.php
+
+# Outillage
+.git/
+.idea/
+.vscode/
+compose.yaml
+compose.*.yaml
+Dockerfile
+.dockerignore

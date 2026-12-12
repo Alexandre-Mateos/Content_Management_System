@@ -1,0 +1,31 @@
+{
+    "name": "html",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "directories": {
+        "test": "tests"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "typecheck": "tsc --noEmit"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Alexandre-Mateos/Content_Management_System.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "bugs": {
+        "url": "https://github.com/Alexandre-Mateos/Content_Management_System/issues"
+    },
+    "homepage": "https://github.com/Alexandre-Mateos/Content_Management_System#readme",
+    "devDependencies": {
+        "@symfony/reprise": "^1.5.1",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.2"
+    }
+}
