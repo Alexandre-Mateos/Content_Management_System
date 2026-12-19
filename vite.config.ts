@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import Symfony from '@symfony/reprise/vite'
 
 export default defineConfig({
@@ -10,5 +11,5 @@ export default defineConfig({
             },
         },
     },
-    plugins: [Symfony()],
+    plugins: [Symfony(), tailwindcss()],
 })
