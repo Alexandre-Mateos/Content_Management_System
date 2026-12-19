@@ -1,5 +1,2 @@
-b:
-	docker compose exec -it back bash
-
-w:
-	docker compose exec -it web bash
+php:
+	docker compose exec -it php bash
