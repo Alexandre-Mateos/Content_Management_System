@@ -22,3 +22,5 @@
 
 # Médias uploadés depuis l'admin : ce sont des données, pas du code
 /public/uploads/
+
+/.idea/
