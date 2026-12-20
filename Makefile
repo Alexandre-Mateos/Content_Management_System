@@ -15,3 +15,6 @@ migrate-file:
 
 migrate:
 	docker compose exec -it php php bin/console doctrine:migrations:migrate
+
+clear:
+	docker compose exec php php bin/console cache:clear

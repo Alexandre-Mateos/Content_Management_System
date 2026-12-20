@@ -37,7 +37,7 @@ readonly class AdminMakerCommand
         $io = new SymfonyStyle($input, $output);
 
         $io->writeln([
-            'Youre are about to create an Admin user',
+            'Youre are about to create an admin user',
             '============',
         ]);
 
