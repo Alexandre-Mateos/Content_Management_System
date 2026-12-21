@@ -1,14 +1,18 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div>
-        <nav>
-            <ul>
-                <li>
-                    <a href="{{ path('app_logout') }}">Déconnexion</a>
-                </li>
-            </ul>
-        </nav>
+    <div class="flex min-h-screen">
+        <div class="flex bg-gray-400 text-white w-64 justify-between">
+            <nav class="flex flex-col p-4">
+                <ul>
+                    <li><a href="#">Edition</a></li>
+                    <li><a href="#">Parametrage</a></li>
+                    <li><a href="#">Administration</a></li>
+                </ul>
+                <a href="{{ path('app_logout') }}" class="mt-auto">Déconnexion</a>
+            </nav>
+            <button class="px-1 my-2 mx-1 rounded-lg text-lg cursor-pointer hover:bg-gray-600 transition-colors duration-200"><i class="fa-regular fa-square-caret-left"></i></button>
+        </div>
         <main>
             {% block content %}{% endblock %}
         </main>
