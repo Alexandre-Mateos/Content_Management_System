@@ -2,8 +2,8 @@
 
 {% block body %}
     <div class="flex min-h-screen">
-        <div class="flex bg-gray-400 text-white w-64 justify-between">
-            <nav class="flex flex-col p-4">
+        <div class="flex bg-gray-400 text-white justify-between">
+            <nav class="flex flex-col p-4 w-48 overflow-hidden transition-[width] duration-300 ease-out" data-collapsible-navbar>
                 <ul>
                     <li><a href="#">Edition</a></li>
                     <li><a href="#">Parametrage</a></li>
@@ -11,7 +11,7 @@
                 </ul>
                 <a href="{{ path('app_logout') }}" class="mt-auto">Déconnexion</a>
             </nav>
-            <button class="px-1 my-2 mx-1 rounded-lg text-lg cursor-pointer hover:bg-gray-600 transition-colors duration-200"><i class="fa-regular fa-square-caret-left"></i></button>
+            <button class="px-1 my-2 mx-1 rounded-lg text-lg cursor-pointer hover:bg-gray-600 transition-colors duration-200" data-navbar-button><i class="fa-regular fa-square-caret-left duration-300 ease-out"></i></button>
         </div>
         <main>
             {% block content %}{% endblock %}
