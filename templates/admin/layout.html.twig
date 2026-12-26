@@ -4,13 +4,18 @@
     <div class="flex">
 
         {% include 'components/admin_sidebar.html.twig' with {
-            links: [
+            menuCategories : [
                 {
-                    label: 'Paramétrage',
-                    routeName: 'app_setting'
+                    menuCategory: 'Paramétrage',
+                    subMenuLinks: [
+                        {
+                            label: 'Maintenance',
+                            routeName: 'app_maintenance'
+                        }
+                    ]
                 }
             ]
-        }%}
+        } %}
         <main>
             {% block content %}{% endblock %}
         </main>

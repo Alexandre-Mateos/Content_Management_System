@@ -1,54 +1,78 @@
+import {ISubMenu} from "./i-sub-menu";
+
 class CollapsibleNavbar {
     private navBar: HTMLElement;
-    private button: HTMLButtonElement;
-    private links: NodeListOf<HTMLAnchorElement>;
-    private icon: HTMLElement | null;
-    private isCollapsed: boolean = false;
+    private navBarButton: HTMLButtonElement;
+    private subMenuMap: Map<HTMLButtonElement, ISubMenu>;
+    private navBarIcon: HTMLElement | null;
+    private isNavbarCollapsed: boolean = false;
 
-    constructor(navBar: HTMLElement, button: HTMLButtonElement) {
+    constructor(navBar: HTMLElement, button: HTMLButtonElement, collapsibleSubMenus: NodeListOf<HTMLLIElement>) {
         this.navBar = navBar;
-        this.button = button;
-        this.links = this.navBar.querySelectorAll('a');
-        this.icon = this.button.querySelector('i');
-    }
+        this.navBarButton = button;
+        this.navBarIcon = this.navBarButton.querySelector('i');
 
-    init(): void {
-        this.button.addEventListener('click', () => {
-            this.isCollapsed = !this.isCollapsed;
+        this.subMenuMap = new Map();
+        collapsibleSubMenus.forEach((item) => {
+            const button: HTMLButtonElement | null = item.querySelector('button');
+            const content: HTMLDivElement | null = item.querySelector('div');
+            const icon: HTMLElement | null = item.querySelector('i');
 
-            this.toggleLinksVisibility();
-            this.toggleNavbarCollapsedState();
-            this.toggleIconRotation();
+            if (!button || !content || !icon) {
+                return;
+            }
+
+            this.subMenuMap.set(button, { content: content, icon: icon, isOpen: false });
         });
     }
 
-    toggleLinksVisibility(): void
-    {
-        this.links.forEach((link) => {
-            link.classList.toggle('invisible', this.isCollapsed);
-            link.classList.toggle('visible', !this.isCollapsed);
+    init(): void {
+        this.navBarButton.addEventListener('click', () => {
+            this.isNavbarCollapsed = !this.isNavbarCollapsed;
+
+            this.toggleNavbarCollapsedState();
+            this.toggleIconRotation(this.navBarIcon, this.isNavbarCollapsed);
+        });
+
+        this.subMenuMap.forEach((subMenu, button) => {
+           button.addEventListener('click', ()=>{
+               this.toggleSubMenu(button, subMenu);
+               this.toggleIconRotation(subMenu.icon, subMenu.isOpen);
+           });
         });
     }
 
     toggleNavbarCollapsedState(): void
     {
-        this.navBar.classList.toggle('w-48', !this.isCollapsed);
-        this.navBar.classList.toggle('w-0', this.isCollapsed);
+        this.navBar.classList.toggle('w-48', !this.isNavbarCollapsed);
+        this.navBar.classList.toggle('w-0', this.isNavbarCollapsed);
+        this.navBar.classList.toggle('invisible', this.isNavbarCollapsed);
     }
 
-    toggleIconRotation(): void
+    toggleIconRotation(icon: HTMLElement|null, state: boolean): void
     {
-        this.icon?.classList.toggle('rotate-180', this.isCollapsed);
+        icon?.classList.toggle('rotate-180', state);
+    }
+
+    toggleSubMenu(button: HTMLButtonElement, subMenu: ISubMenu): void
+    {
+        subMenu.isOpen = !subMenu.isOpen;
+
+        subMenu.content.classList.toggle('grid-rows-[1fr]', subMenu.isOpen);
+        subMenu.content.classList.toggle('grid-rows-[0fr]', !subMenu.isOpen);
+        subMenu.content.classList.toggle('invisible', !subMenu.isOpen);
+        button.setAttribute('aria-expanded', String(subMenu.isOpen));
     }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     const navbar: HTMLElement | null = document.querySelector('[data-collapsible-navbar]');
-    const button: HTMLButtonElement | null = document.querySelector('[data-navbar-button]');
+    const navBarButton: HTMLButtonElement | null = document.querySelector('[data-navbar-button]');
+    const collapsibleSubMenus : NodeListOf<HTMLLIElement> | null = document.querySelectorAll('[data-collapsible-submenu]')
 
-    if (!navbar || !button) {
+    if (!navbar || !navBarButton || !collapsibleSubMenus) {
         return;
     }
-    const collapsibleNavbar = new CollapsibleNavbar(navbar, button);
+    const collapsibleNavbar = new CollapsibleNavbar(navbar, navBarButton, collapsibleSubMenus);
     collapsibleNavbar.init();
 });
