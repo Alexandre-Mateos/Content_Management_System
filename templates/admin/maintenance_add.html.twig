@@ -1,0 +1,10 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Hello SettingController!{% endblock %}
+
+{% block content %}
+    {{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Enregistrer</button>
+    {{ form_end(form) }}
+{% endblock %}

@@ -2,17 +2,60 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\MaintenanceTemplate;
+use App\Form\MaintenanceTemplateType;
+use App\Service\MediaService;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormError;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
+#[Route('/maintenance/', name: 'app_maintenance')]
 final class MaintenanceController extends AbstractController
 {
-    #[Route('/setting', name: 'app_maintenance')]
+    public function __construct(
+        private readonly MediaService           $mediaService,
+        private readonly EntityManagerInterface $em,
+    )
+    {
+    }
+
+    #[Route('', name: '_index')]
     public function index(): Response
     {
-        return $this->render('admin/maintenance.html.twig', [
+        return $this->render('admin/maintenance_index.html.twig', [
             'controller_name' => 'SettingController',
+        ]);
+    }
+
+    #[Route('add-maintenance', name: '_add')]
+    public function addMaintenance(Request $request): Response
+    {
+        $template = new MaintenanceTemplate();
+        $form = $this->createForm(MaintenanceTemplateType::class, $template);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $image = $form->get('image')->getData();
+
+            try {
+                $fileName = $this->mediaService->saveFile($image, $this->getParameter('images_directory'));
+
+                $template->setImageName($fileName);
+                $this->em->persist($template);
+                $this->em->flush();
+
+                return $this->redirectToRoute('app_maintenance_index');
+            } catch (FileException $exception) {
+                $form->get('image')->addError(new FormError("L'image n'a pas pu être enregistrée."));
+            }
+        }
+
+        return $this->render('admin/maintenance_add.html.twig', [
+            'form' => $form,
         ]);
     }
 }
