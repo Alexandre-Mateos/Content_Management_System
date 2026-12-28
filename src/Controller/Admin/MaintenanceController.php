@@ -35,10 +35,31 @@ final class MaintenanceController extends AbstractController
         ]);
     }
 
+    #[Route('show-maintenance/{id}', name: '_show')]
+    public function showMaintenance(int $id): Response
+    {
+        $template = $this->maintenanceTemplateRepository->findOneBy(['id' => $id]);
+        return $this->render('admin/maintenance_show.html.twig', [
+            'template' => $template,
+        ]);
+    }
+
     #[Route('add-maintenance', name: '_add')]
-    public function addMaintenance(Request $request): Response
+    public function addMaintenance(Request $request)
     {
         $template = new MaintenanceTemplate();
+        return $this->handleForm($template, $request);
+    }
+
+    #[Route('edit-maintenance/{id}', name: '_edit')]
+    public function editMaintenance(int $id, Request $request)
+    {
+        $template = $this->maintenanceTemplateRepository->findOneBy(['id' => $id]);
+        return $this->handleForm($template, $request);
+    }
+
+    public function handleForm(MaintenanceTemplate $template, Request $request): Response
+    {
         $form = $this->createForm(MaintenanceTemplateType::class, $template);
         $form->handleRequest($request);
 
@@ -58,17 +79,8 @@ final class MaintenanceController extends AbstractController
             }
         }
 
-        return $this->render('admin/maintenance_add.html.twig', [
+        return $this->render('admin/maintenance_form.html.twig', [
             'form' => $form,
-        ]);
-    }
-
-    #[Route('add-maintenance/{id}', name: '_show')]
-    public function showMaintenance(int $id): Response
-    {
-        $template = $this->maintenanceTemplateRepository->findOneBy(['id' => $id]);
-        return $this->render('admin/maintenance_show.html.twig', [
-            'template' => $template,
         ]);
     }
 }
