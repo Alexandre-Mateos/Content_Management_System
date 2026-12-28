@@ -55,10 +55,10 @@ final class MaintenanceController extends AbstractController
     public function editMaintenance(int $id, Request $request)
     {
         $template = $this->maintenanceTemplateRepository->findOneBy(['id' => $id]);
-        return $this->handleForm($template, $request);
+        return $this->handleForm($template, $request, true);
     }
 
-    public function handleForm(MaintenanceTemplate $template, Request $request): Response
+    public function handleForm(MaintenanceTemplate $template, Request $request, bool $isEdit = false): Response
     {
         $form = $this->createForm(MaintenanceTemplateType::class, $template);
         $form->handleRequest($request);
@@ -81,6 +81,8 @@ final class MaintenanceController extends AbstractController
 
         return $this->render('admin/maintenance_form.html.twig', [
             'form' => $form,
+            'isEdit' => $isEdit,
+            'template' => $template,
         ]);
     }
 

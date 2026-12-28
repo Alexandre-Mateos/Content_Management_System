@@ -1,0 +1,29 @@
+{% extends 'form_div_layout.html.twig' %}
+
+{% block form_row %}
+    <div class="mb-5">
+        {{ form_label(form) }}
+        {{ form_widget(form) }}
+        <div class="mt-1 text-sm text-red-600">{{ form_errors(form) }}</div>
+    </div>
+{% endblock %}
+
+{% block form_label %}
+    {% set label_attr = label_attr|merge({ class: 'mb-1 block text-sm font-medium text-gray-700' }) %}
+    {{ parent() }}
+{% endblock %}
+
+{% block form_widget_simple %}
+    {% set attr = attr|merge({ class: 'block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none' }) %}
+    {{ parent() }}
+{% endblock %}
+
+{% block textarea_widget %}
+    {% set attr = attr|merge({ class: 'block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none', rows: 4 }) %}
+    {{ parent() }}
+{% endblock %}
+
+{% block button_widget %}
+    {% set attr = attr|merge({ class: 'cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700' }) %}
+    {{ parent() }}
+{% endblock %}

@@ -1,10 +1,15 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Modèles de maintenance{% endblock %}
+{% block page_title %}Modèles de maintenance{% endblock %}
+
+{% block page_actions %}
+    <a href="{{ path('app_maintenance_add') }}"
+       class="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+        Ajouter un modèle
+    </a>
+{% endblock %}
 
 {% block content %}
-<h1>Index de la page de maintenance</h1>
-<a href="{{ path('app_maintenance_add') }}">Ajouter un Modèle</a>
 
 <div class="@container mt-6">
     <div class="grid grid-cols-1 gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">

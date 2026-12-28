@@ -16,8 +16,18 @@
                 }
             ]
         } %}
-        <main class="min-w-0 flex-1 overflow-y-auto p-6">
+
+        <main class="min-w-0 flex-1 overflow-y-auto bg-gray-100 p-6">
+            <div class="mb-6 flex items-center justify-between">
+                <h1 class="text-2xl font-semibold text-gray-900">
+                    {% block page_title %}{% endblock %}
+                </h1>
+
+                {% block page_actions %}{% endblock %}
+            </div>
+
             {% block content %}{% endblock %}
         </main>
+
     </div>
 {% endblock %}

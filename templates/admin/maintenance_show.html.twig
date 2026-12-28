@@ -1,10 +1,27 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Modèles de maintenance{% endblock %}
+{% block page_title %}Modèle de maintenance : {{ template.name }}{% endblock %}
+
+{% block page_actions %}
+    <div class="flex gap-2">
+        <a href="{{ path('app_maintenance_index') }}"
+           class="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+            Retour
+        </a>
+        <a href="{{ path('app_maintenance_edit', { id: template.id }) }}"
+           class="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                 aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125"/>
+            </svg>
+            Modifier
+        </a>
+    </div>
+
+{% endblock %}
 
 {% block content %}
-    <h1>Visualisation de la page de maintenance</h1>
-    <a href="{{ path('app_maintenance_index') }}">Retour</a>
     <div class="h-full">
         {% include 'components/maintenance_page.html.twig' with {
             'template' : template
