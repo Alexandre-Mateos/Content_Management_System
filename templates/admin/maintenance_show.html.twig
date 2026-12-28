@@ -1,0 +1,13 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Modèles de maintenance{% endblock %}
+
+{% block content %}
+    <h1>Visualisation de la page de maintenance</h1>
+    <a href="{{ path('app_maintenance_index') }}">Retour</a>
+    <div class="h-full">
+        {% include 'components/maintenance_page.html.twig' with {
+            'template' : template
+        } %}
+    </div>
+{% endblock %}

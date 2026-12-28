@@ -60,4 +60,13 @@ final class MaintenanceController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    #[Route('add-maintenance/{id}', name: '_show')]
+    public function showMaintenance(int $id): Response
+    {
+        $template = $this->maintenanceTemplateRepository->findOneBy(['id' => $id]);
+        return $this->render('admin/maintenance_show.html.twig', [
+            'template' => $template,
+        ]);
+    }
 }

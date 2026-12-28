@@ -1,0 +1,11 @@
+<div class="relative flex h-full w-full items-center justify-center overflow-hidden">
+    <img
+        src="{{ asset('uploads/' ~ template.imageName) }}"
+        alt=""
+        class="absolute inset-0 h-full w-full object-cover"
+    >
+
+    <p class="relative px-6 text-center text-5xl font-bold text-white">
+        {{ template.message }}
+    </p>
+</div>
