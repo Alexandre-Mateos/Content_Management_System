@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
+    globals:
+        image_directory: '%images_directory%'
 
 when@test:
     twig:

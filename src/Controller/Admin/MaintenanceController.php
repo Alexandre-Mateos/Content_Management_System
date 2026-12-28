@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\MaintenanceTemplate;
 use App\Form\MaintenanceTemplateType;
+use App\Repository\MaintenanceTemplateRepository;
 use App\Service\MediaService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,6 +20,7 @@ final class MaintenanceController extends AbstractController
     public function __construct(
         private readonly MediaService           $mediaService,
         private readonly EntityManagerInterface $em,
+        private readonly MaintenanceTemplateRepository $maintenanceTemplateRepository
     )
     {
     }
@@ -27,7 +29,7 @@ final class MaintenanceController extends AbstractController
     public function index(): Response
     {
         return $this->render('admin/maintenance_index.html.twig', [
-            'controller_name' => 'SettingController',
+            'templates' => $this->maintenanceTemplateRepository->findAll(),
         ]);
     }
 

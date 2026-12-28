@@ -1,8 +1,25 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Hello SettingController!{% endblock %}
+{% block title %}Modèles de maintenance{% endblock %}
 
 {% block content %}
-    <h1>Index de la page de maintenance</h1>
-    <a href="{{ path('app_maintenance_add') }}">Ajouter un Modèle</a>
-{% endblock %}
+<h1>Index de la page de maintenance</h1>
+<a href="{{ path('app_maintenance_add') }}">Ajouter un Modèle</a>
+
+<div class="@container mt-6">
+    <div class="grid grid-cols-1 gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">
+
+        {% if templates is not empty %}
+            {% for template in templates %}
+
+                {% include 'components/maintenance_template_card.html.twig' with {
+                    'template' :  template
+                } %}
+            {% endfor %}
+        {% else %}
+            <p class="text-gray-500">Aucun modèle pour le moment.</p>
+        {% endif %}
+
+    </div>
+</div>
+    {% endblock %}
