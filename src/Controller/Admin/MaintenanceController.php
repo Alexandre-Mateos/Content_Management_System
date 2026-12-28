@@ -83,4 +83,15 @@ final class MaintenanceController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    #[Route('delete-maintenance/{id}', name: '_delete')]
+    public function deleteMaintenance(int $id): Response
+    {
+        $template = $this->maintenanceTemplateRepository->findOneBy(['id' => $id]);
+
+        $this->em->remove($template);
+        $this->em->flush();
+
+        return $this->redirectToRoute('app_maintenance_index');
+    }
 }
