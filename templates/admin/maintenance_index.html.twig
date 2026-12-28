@@ -9,8 +9,8 @@
 <div class="@container mt-6">
     <div class="grid grid-cols-1 gap-6 @2xl:grid-cols-2 @5xl:grid-cols-3">
 
-        {% if templates is not empty %}
-            {% for template in templates %}
+        {% if templateData is not empty %}
+            {% for template in templateData %}
 
                 {% include 'components/maintenance_template_card.html.twig' with {
                     'template' :  template

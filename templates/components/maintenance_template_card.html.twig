@@ -1,9 +1,8 @@
 <div class="overflow-hidden rounded-md bg-white shadow-md">
-    <img
-        src="{{ asset('uploads/' ~ template.imageName) }}"
-        alt="Aperçu du modèle {{ template.name }}"
-        class="h-48 w-full object-cover"
-    >
+
+    <div class="h-48 w-full object-cover">
+        {{ template.renderedTemplate|raw  }}
+    </div>
 
     <div class="p-4">
         <h2 class="text-lg font-semibold text-gray-900">{{ template.name }}</h2>
