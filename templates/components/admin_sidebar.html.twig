@@ -5,12 +5,12 @@
             <ul>
                 {% for category in menuCategories %}
                     <li data-collapsible-submenu>
-                        <button type="button" aria-expanded="false" class="flex w-full items-center justify-between text-left text-xl py-2 cursor-pointer">
+                        <button type="button" aria-expanded="false" class="flex w-full items-center justify-between text-left text-lg py-2 cursor-pointer">
                             <span>{{ category.menuCategory }}</span>
                             <i class="fa-solid fa-angle-up shrink-0 transition-transform duration-200 ease-out"></i>
                         </button>
                         <div class="grid grid-rows-[0fr] invisible transition-[grid-template-rows,visibility] duration-200">
-                            <ul class="overflow-hidden ml-3 pl-1">
+                            <ul class="overflow-hidden ml-3 pl-1 text-sm">
                                 {% for link in category.subMenuLinks %}
                                     {% set routeName = 'admin_' ~ link.routeName %}
                                     <li><a href="{{ path(routeName) }}">{{ link.label }}</a></li>
@@ -23,6 +23,6 @@
             <a href="{{ path('app_logout') }}" class="mt-auto text-xl">Déconnexion</a>
         </div>
     </nav>
-    <button class="px-1 my-2 mx-1 rounded-lg text-xl cursor-pointer hover:bg-gray-600 transition-colors duration-200"
+    <button class="px-1 my-2 mx-1 rounded-lg text-lg cursor-pointer hover:bg-gray-600 transition-colors duration-200"
             data-navbar-button><i class="fa-regular fa-square-caret-left duration-200 ease-out"></i></button>
 </div>

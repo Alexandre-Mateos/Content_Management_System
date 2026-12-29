@@ -8,7 +8,7 @@
         <h2 class="text-lg font-semibold text-gray-900">{{ template.name }}</h2>
 
         <div class="mt-4 flex gap-2">
-            <a href="{{ path('app_maintenance_show', { id: template.id }) }}"
+            <a href="{{ path('app_maintenance_template_show', { id: template.id }) }}"
                class="inline-flex items-center gap-2 rounded-md bg-gray-100 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200">
                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                      aria-hidden="true">
@@ -19,7 +19,7 @@
                 Voir
             </a>
 
-            <a href="{{ path('app_maintenance_edit', { id: template.id }) }}"
+            <a href="{{ path('app_maintenance_template_edit', { id: template.id }) }}"
                class="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700">
                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                      aria-hidden="true">
@@ -46,6 +46,6 @@
     modalId: template.id,
     title: 'Supprimer le modèle : ' ~ template.name ~ ' ?',
     message: 'Attention cette action est définitive',
-    deleteUrl: path('app_maintenance_delete', { id: template.id }),
+    deleteUrl: path('app_maintenance_template_delete', { id: template.id }),
     tokenId: 'delete' ~ template.id
 } only %}
