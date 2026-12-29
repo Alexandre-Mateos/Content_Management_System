@@ -5,7 +5,7 @@ namespace App\Service;
 use App\Repository\MaintenanceTemplateRepository;
 use Twig\Environment;
 
-class MaintenanceService
+class MaintenanceTemplateService
 {
     public function __construct(
         private readonly Environment $twig,

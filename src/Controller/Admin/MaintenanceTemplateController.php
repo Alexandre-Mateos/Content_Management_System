@@ -5,7 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\MaintenanceTemplate;
 use App\Form\MaintenanceTemplateType;
 use App\Repository\MaintenanceTemplateRepository;
-use App\Service\MaintenanceService;
+use App\Service\MaintenanceTemplateService;
 use App\Service\MediaService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -19,10 +19,10 @@ use Symfony\Component\Routing\Attribute\Route;
 final class MaintenanceTemplateController extends AbstractController
 {
     public function __construct(
-        private readonly MediaService           $mediaService,
-        private readonly EntityManagerInterface $em,
+        private readonly MediaService                  $mediaService,
+        private readonly EntityManagerInterface        $em,
         private readonly MaintenanceTemplateRepository $maintenanceTemplateRepository,
-        private readonly MaintenanceService $maintenanceService,
+        private readonly MaintenanceTemplateService    $maintenanceService,
     )
     {
     }
