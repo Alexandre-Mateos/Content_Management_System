@@ -3,22 +3,28 @@
 {% block page_title %}
 
     {% if isEdit %}
-        Modifier le modèle suivant : {{ template.name }}
+        Modifier {{ template.name }}
     {% else %}
         Ajouter un nouveau modèle
     {% endif %}
 
 {% endblock %}
 
-{% block page_actions %}
-    <a href="{{ path('app_maintenance_index') }}"
-       class="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
-        Annuler
-    </a>
-{% endblock %}
-
 {% block content %}
-    <div class="max-w-2xl rounded-md bg-white p-6 shadow-md">
-        {{ form(form) }}
+    <div class="mx-auto max-w-2xl rounded-md bg-white p-6 shadow-md">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+
+        <div class="flex justify-end gap-2">
+            <a href="{{ path('app_maintenance_index') }}"
+               class="rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200">
+                Annuler
+            </a>
+            <button type="submit"
+                    class="cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                Enregistrer
+            </button>
+        </div>
+        {{ form_end(form) }}
     </div>
 {% endblock %}
